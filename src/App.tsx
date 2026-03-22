@@ -1,45 +1,39 @@
-import React from 'react';
-import Navbar from './components/Navbar';
-import ScrollFrameHero from './components/ScrollFrameHero';
-import ExhibitionInfo from './components/ExhibitionInfo';
-import VRTour from './components/VRTour';
-import PosterGallery from './components/PosterGallery';
-import Timeline from './components/Timeline';
-import Incentives from './components/Incentives';
-import Instructor from './components/Instructor';
-import Benefits from './components/Benefits';
-import Pricing from './components/Pricing';
-import FAQ from './components/FAQ';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import AIChatbot from './components/AIChatbot';
+import React, { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Layout from './components/Layout';
+
+const ExhibitionPage = lazy(() => import('./pages/ExhibitionPage'));
+const InvitationPage = lazy(() => import('./pages/InvitationPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const NewsPage = lazy(() => import('./pages/NewsPage'));
+const QnAPage = lazy(() => import('./pages/QnAPage'));
+const HistoryPage = lazy(() => import('./pages/HistoryPage'));
+
+function PageLoader() {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-accent/30 border-t-accent rounded-full animate-spin" />
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
-      <Navbar />
-      <main>
-        <ScrollFrameHero />
-        <div className="section-divider" />
-        <ExhibitionInfo />
-        <VRTour />
-        <div className="section-divider" />
-        <PosterGallery />
-        <div className="section-divider" />
-        <Timeline />
-        <div className="section-divider" />
-        <Incentives />
-        <Instructor />
-        <div className="section-divider" />
-        <Benefits />
-        <div className="section-divider" />
-        <Pricing />
-        <FAQ />
-        <div className="section-divider" />
-        <Contact />
-      </main>
-      <Footer />
-      <AIChatbot />
-    </div>
+    <BrowserRouter>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Navigate to="/exhibition" replace />} />
+            <Route path="/exhibition" element={<ExhibitionPage />} />
+            <Route path="/invitation" element={<InvitationPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/news" element={<NewsPage />} />
+            <Route path="/qna" element={<QnAPage />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="*" element={<Navigate to="/exhibition" replace />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }
